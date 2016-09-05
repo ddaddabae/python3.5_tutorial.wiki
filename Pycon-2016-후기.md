@@ -1,1 +1,1 @@
-[[뭔가]]
+[[이세린] Pycon 후기](https://github.com/ddaddabae/python3.5_tutorial/wiki/%5B%EC%9D%B4%EC%84%B8%EB%A6%B0%5D-Pycon-%ED%9B%84%EA%B8%B0)
