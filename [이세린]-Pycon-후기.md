@@ -72,7 +72,50 @@
 * 곧 하나씩 정리할게~
 
 
+## 검색 로그 시스템 with Python
+* 발표자: [카카오 김동문](https://www.pycon.kr/2016apac/program/speaker/dongmoon_kim)
+* 발표자료 링크: [pdf](https://github.com/pythonkr/pyconapac-2016-files/raw/master/20160814-102-53-Kimdongmoon.pdf)
+* 간단한 정리
+  - Daum + Kakao 의 검색 로그를 수집/정제/배포 하는 시스템 구현
+  - 요건: 
+    1. 작업은 1분내 - 작업이 밀리면 다음 프로세스에 영향을 줌
+    2. 트래픽 급증에 유연 - 천재지변이나 TV프로그램으로 인한 단기 폭증, 연예 정치 등 꾸준히 증가폭 유지하는 항목들
+    3. 어뷰저 필터링 - 장/단기 데이터분석, 반복행위 유저 제거
+  - system:
+    1. Collect: scp pull로 구현 -> 성능을 위해 multi-processing 구현
+    2. Analyze: 어뷰저 탐색
+    3. Filter: 어뷰저제거, 정제된 로그 압축 -> 성능을 위해 multi-processing 구현
+    4. Store: 압축파일을 모아 하둡에 upload
+  - why python?
+    1. 빠른 구현
+    2. 풍부한 라이브러리
+    3. 시스템 커스터마이징: 자동 재시도, 장애 알림, 장애 복구 등의 기능
+    4. 장애 감소
+  - vs. logstash, fluentd와 비교 장단점
+    - 장점: 안정성, 기능 확장 가능성, 장애감소(Java는 트래픽으로 인한 장애 발생 횟수가 높았음)
+    - 단점: streaming, visualization 안되고, PetaByte 처리 못함
+  - "python은 사용하기 쉽고 reference가 정말 많음"
+* 느낀 점:
+  - 검색 질의량이 견딜 수 있는 것 보다 너무 적다는 고백에서 눙물이..ㅜ
+  - 성능 개선의 단계를 하나하나 설명해주셔서 좋았으나 ㅎㅎ 현재는 기억이 안난다 허허..
+
+
 ## Python profiling and performance tuning
-* 곧 하나씩 정리할게~
-
-
+* 발표자: [Pinterest Joe Gordon](https://www.pycon.kr/2016apac/program/speaker/jogo)
+* 발표자료 링크: [pdf](https://github.com/pythonkr/pyconapac-2016-files/raw/master/20160814-103-32-joegordon.pdf)
+* 간단한 정리
+  * (CPU based 예제로 보여주심)
+  * Mix cpu intensive and n/w vound workloads together situation
+  * "blocking" 을 하면 시간 개선됨
+  * gevent_yield 에서 시간 소모 
+  * 분석 툴:
+    * call graph 로 분석 (GET v3/)
+    * pstats module: to find cpu bound function calls
+    * [line profiler to see time consumptions of each code lines](https://github.com/rkern/line_profiler)
+    * [sampling profiler(flame graphs)](https://github.com/nylas/nylas-perftools)
+      * (예: network, cpu, memory, cooperative multitasking, deepcopy의 비효율성, RPC library thrift로 인한 시간 소모 문제는 binary protocal로 해결 가능함)
+  * "Don't guess about the bottlenecks"
+* 느낀 점:
+  - 파이썬 성능 이슈에 대해서는 많이 들었지만 이유도 잘 모르고 자세히 알려고 하지도 않았던 나를 반성하는 시간
+  - 자세히 알려고만 하면 방법이 다 있고 또 많은 사람들이 그 이슈에 대해 개선 방법도 많이 제시해 두었다는 사실
+  - 어떤 것이든 문제를 찾고 그 문제를 해결하려고 해야겠다는 다짐 (얼마나 갈까.. 흑)
